@@ -1,0 +1,102 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* stand-in for the WRDS libraries: tiny mock COMP and CRSPA tables with the columns wrds.sas keeps */
+4          libname comp "%sysfunc(pathname(work))";
+NOTE: Libref COMP refers to the same physical library as WORK.
+NOTE: Libref COMP was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_8a75114d153e4092b350a11d621130e3/work/fb44e1c9-862c-4fed-82fe-f6395a521b14
+5          libname crspa "%sysfunc(pathname(work))";
+NOTE: Libref CRSPA refers to the same physical library as COMP.
+NOTE: Libref CRSPA was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_8a75114d153e4092b350a11d621130e3/work/fb44e1c9-862c-4fed-82fe-f6395a521b14
+6          data comp.funda;
+7            input gvkey $ datadate :date9. fyear indfmt $ sale;
+8            format datadate date9.;
+9            datalines;
+14         ;
+15         run;
+
+NOTE: The data set COMP.FUNDA has 4 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16         data crspa.dsf;
+17           input permno date :date9. vol shrout bid ask ret;
+18           format date date9.;
+19           datalines;
+23         ;
+24         run;
+
+NOTE: The data set CRSPA.DSF has 3 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+25
+26         /* Adapted from wrds.sas: the Compustat and CRSP extraction steps and the Stata export,
+27            run locally (straight quotes, local path for myLib). */
+28         libname myLib "%sysfunc(pathname(work))";
+NOTE: Libref MYLIB refers to the same physical library as COMP.
+NOTE: Libref MYLIB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_8a75114d153e4092b350a11d621130e3/work/fb44e1c9-862c-4fed-82fe-f6395a521b14
+29         %let loc = %sysfunc(pathname(myLib));
+30         /* Compustat */
+31         data compustat; set comp.funda (keep=gvkey datadate fyear indfmt where=(fyear >= 1995));
+32         run;
+
+NOTE: There were 3 observations read from the data set COMP.FUNDA.
+      WHERE fyear>=1995;
+NOTE: The data set WORK.COMPUSTAT has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+33         /* CRSP */
+34         data crsp; set crspa.dsf (keep=PERMNO DATE VOL SHROUT BID ASK RET where=(date >= '01dec1995'd));
+35         run;
+
+NOTE: There were 2 observations read from the data set CRSPA.DSF.
+      WHERE date>='01DEC1995'D;
+NOTE: The data set WORK.CRSP has 2 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+36         /* OUT of WRDS Server */
+37         proc export
+38         DATA=compustat
+39         OUTFILE="&loc/comp.dta"
+40         DBMS=dta REPLACE;
+41         run;
+NOTE: The export data set has 3 observations and 4 variables.
+NOTE: "/tmp/work/r_8a75114d153e4092b350a11d621130e3/work/fb44e1c9-862c-4fed-82fe-f6395a521b14/comp.dta" file was successfully created.
+NOTE: PROCEDURE EXPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42         proc print data=compustat; run;
+
+NOTE: There were 3 observations read from the data set WORK.COMPUSTAT.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43         proc print data=crsp; run;
+
+NOTE: There were 2 observations read from the data set WORK.CRSP.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

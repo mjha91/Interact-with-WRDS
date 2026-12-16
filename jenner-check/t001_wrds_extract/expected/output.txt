@@ -1,0 +1,16 @@
+                                                   The Jenner System            10:59 Wednesday, December 16, 2026     1
+
+                                     Obs    gvkey      datadate    fyear    indfmt
+
+                                      1     001004    31MAY1995     1995     INDL
+                                      2     001004    31MAY1996     1996     INDL
+                                      3     001045    31DEC1997     1997     INDL
+
+
+                                                   The Jenner System            10:59 Wednesday, December 16, 2026     2
+
+                          Obs    permno         date    vol    shrout     bid     ask     ret
+
+                           1      10001    04DEC1995    120     5000     10.2    10.4     0.02
+                           2      10001    05DEC1995     90     5000     10.0    10.2    -0.01
+
