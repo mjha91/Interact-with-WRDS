@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_wrds_extract",
+  "source_file": "wrds.sas",
+  "source_blob_sha": "a419799d225c69f2760c296a2060ddb8db86249d",
+  "source_commit": "d79ed15f1ef72be8e22d0ac39657a5c6b84d4b4b",
+  "notes": "Compustat and CRSP extraction DATA steps plus the Stata export from wrds.sas; mock COMP/CRSPA tables in autoexec, straight quotes, local libname path."
+}

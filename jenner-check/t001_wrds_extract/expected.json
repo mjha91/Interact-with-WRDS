@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-16T10:59:32.702933Z",
+  "_captured_run_id": "r_8a75114d153e4092b350a11d621130e3",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.COMPUSTAT has 3 observations and 4 variables.",
+    "NOTE: The data set WORK.CRSP has 2 observations and 7 variables.",
+    "NOTE: The export data set has 3 observations and 4 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
